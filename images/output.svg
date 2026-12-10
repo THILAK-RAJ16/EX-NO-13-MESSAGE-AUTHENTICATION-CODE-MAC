@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="300" viewBox="0 0 1100 300">
+<rect width="1100" height="300" fill="#111827" rx="12"/>
+<text x="32" y="48" fill="#9ca3af" font-family="monospace" font-size="17">PROGRAM OUTPUT</text>
+<g fill="#f9fafb" font-family="monospace" font-size="18">
+<text x="32" y="100">Enter Message: HELLO</text>
+<text x="32" y="132">Enter Secret Key: SECRET</text>
+<text x="32" y="184">Generated MAC: 81e86a8a37271e4fc4b63187f5752206358631a4b1a7df3a74f6ebd09d0f4d34</text>
+<text x="32" y="216">Enter received MAC: 81e86a8a37271e4fc4b63187f5752206358631a4b1a7df3a74f6ebd09d0f4d34</text>
+<text x="32" y="260" fill="#86efac">MAC Verification: Successful. Message is authentic and unchanged.</text>
+</g></svg>
