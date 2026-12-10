@@ -26,6 +26,51 @@ To implement MESSAGE AUTHENTICATION CODE(MAC)
 
 ## Program:
 
+```c
+#include <stdio.h>
+#include <string.h>
+#include <openssl/sha.h>
+
+void readLine(char *text, int size)
+{
+    if (fgets(text, size, stdin) != NULL)
+        text[strcspn(text, "\r\n")] = '\0';
+    else
+        text[0] = '\0';
+}
+
+int main()
+{
+    char message[256], key[128];
+    char combined[384], receivedMAC[65], calculatedMAC[65];
+    unsigned char digest[SHA256_DIGEST_LENGTH];
+    int i;
+
+    printf("Enter Message: ");
+    readLine(message, sizeof(message));
+    printf("Enter Secret Key: ");
+    readLine(key, sizeof(key));
+
+    snprintf(combined, sizeof(combined), "%s%s", key, message);
+    SHA256((unsigned char *)combined, strlen(combined), digest);
+
+    for (i = 0; i < SHA256_DIGEST_LENGTH; i++)
+        sprintf(calculatedMAC + (i * 2), "%02x", digest[i]);
+    calculatedMAC[64] = '\0';
+
+    printf("\nGenerated MAC: %s", calculatedMAC);
+    printf("\nEnter received MAC: ");
+    readLine(receivedMAC, sizeof(receivedMAC));
+
+    if (strcmp(calculatedMAC, receivedMAC) == 0)
+        printf("\nMAC Verification: Successful. Message is authentic and unchanged.\n");
+    else
+        printf("\nMAC Verification: Failed. Message may be modified or key is incorrect.\n");
+
+    return 0;
+}
+```
+
 ## Output:
 
 ![Program output](images/output.svg)
